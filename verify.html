@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate - EduSpine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> EduSpine</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About & Team</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="verify.html" style="color: var(--primary);">Verify Certificate</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact & FAQ</a></li>
+                </ul>
+                <div class="nav-cta"><a href="contact.html" class="btn">Get Started</a></div>
+                <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <section class="certificate-verification">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Verify Your Certificate</h2>
+                    <p>Enter your certificate code to verify your credentials.</p>
+                </div>
+                
+                <div class="verification-container">
+                    <div class="verification-form">
+                        <div class="form-group">
+                            <label for="certificate-code">Certificate Code</label>
+                            <input type="text" id="certificate-code" class="form-control" placeholder="Enter code (e.g., ESP20230001)">
+                        </div>
+                        <button id="verify-btn" class="btn btn-accent" style="width: 100%;">Verify Certificate</button>
+                    </div>
+                    
+                    <div id="verification-result" class="verification-result">
+                        <div class="result-header">
+                            <div class="result-icon"><i class="fas fa-check"></i></div>
+                            <div>
+                                <h3>Certificate Verified Successfully</h3>
+                                <p>Issued by EduSpine</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-item"><div class="detail-label">Student Name:</div><div id="student-name">-</div></div>
+                            <div class="detail-item"><div class="detail-label">Certificate Code:</div><div id="cert-code">-</div></div>
+                            <div class="detail-item"><div class="detail-label">Program:</div><div id="program">-</div></div>
+                            <div class="detail-item"><div class="detail-label">Date:</div><div id="completion-date">-</div></div>
+                            <div class="detail-item"><div class="detail-label">Status:</div><div id="status">-</div></div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; text-align: center;">
+                            <button id="download-btn" class="btn" style="display: none;"><i class="fas fa-download"></i> Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2023 EduSpine. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific logic for verification page
+        document.getElementById('verify-btn').addEventListener('click', function() {
+            const certificateCode = document.getElementById('certificate-code').value.trim();
+            const resultDiv = document.getElementById('verification-result');
+            
+            if (!certificateCode) { alert('Please enter a certificate code'); return; }
+            
+            // Sample Data
+            const certificates = {
+                'ESP20230001': { name: 'Alex Johnson', program: 'Advanced Data Science', date: 'June 15, 2023', status: 'Valid' },
+                'ESP20230002': { name: 'Maria Garcia', program: 'Machine Learning', date: 'May 28, 2023', status: 'Valid' }
+            };
+            
+            const data = certificates[certificateCode];
+            
+            if (data) {
+                document.getElementById('student-name').textContent = data.name;
+                document.getElementById('cert-code').textContent = certificateCode;
+                document.getElementById('program').textContent = data.program;
+                document.getElementById('completion-date').textContent = data.date;
+                document.getElementById('status').textContent = data.status;
+                
+                if (data.status === 'Valid') document.getElementById('download-btn').style.display = 'inline-block';
+                resultDiv.style.display = 'block';
+            } else {
+                alert('Certificate not found.');
+                resultDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
